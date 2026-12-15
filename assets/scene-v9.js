@@ -28,7 +28,7 @@ function materialTexture(id,source,u,v,isColor) {
   });
   return tex;
 }
-const mat=(color,roughness=.66,metalness=0)=>new THREE.MeshStandardMaterial({color,roughness,metalness});
+const mat=(color,roughness=.66,metalness=0)=>new THREE.MeshStandardMaterial({color,roughness,metalness,envMapIntensity:.30});
 const antique=mat(0x8c6338,.46,.35),trim=mat(0x432c24,.64),panels=mat(0x211818,.75),bronze=mat(0xb78a4e,.44,.49);
 function box(w,h,d,x,y,z,material,shadow=false) {
   const mesh=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),material);
@@ -61,7 +61,7 @@ function wovenRug(source) {
 }
 function pbr(source,u,v,color,roughness) {
   return new THREE.MeshStandardMaterial({
-    color,roughness,
+    color,roughness,envMapIntensity:.26,
     map: materialTexture(source+'Color',source+'-color',u,v,true),
     normalMap: materialTexture(source+'Normal',source+'-normal',u,v,false),
     normalScale:new THREE.Vector2(.55,.55)
@@ -117,9 +117,9 @@ function point(color,power,x,y,z,distance) {
   s.position.set(x,y,z);scene.add(s);
 }
 scene.add(new THREE.HemisphereLight(0x9bbcf3,0x674733,.36));
-spotlight(0x9bc7ff,2.6,[-.35,4.25,-7.11],[1.2,.25,-.3],.77,true);
-spotlight(0xffc184,1.18,[1,4.28,1.5],[.4,.55,-.7],.92,!touch);
-spotlight(0xffce91,2.45,[-1.7,2.65,-2.6],[0,1.18,-4.8],.5);
+spotlight(0x85b5ff,1.85,[-.35,4.25,-7.11],[1.2,.25,-.3],.77,true);
+spotlight(0xffb779,.93,[1,4.28,1.5],[.4,.55,-.7],.92,!touch);
+spotlight(0xffba70,1.12,[-1.7,2.65,-2.6],[0,1.18,-4.8],.5);
 spotlight(0xffbc81,2.0,[-3.8,2.12,-3.85],[-2.55,.77,-3.5],.91);
 spotlight(0xffd8ac,1.75,[3.83,4.48,-5.65],[3.8,2.82,-7.02],.42);
 point(0xffbd83,.85,0,3.7,0,11);
@@ -179,6 +179,7 @@ const model = (id,file,placements,size,angle=0,opts={}) => tracked(id,gltf,'asse
    o.castShadow=opts.shadow!==false;o.receiveShadow=true;
    if(!o.geometry.hasAttribute('normal'))o.geometry.computeVertexNormals();
    if(opts.brass)o.material=bronze;
+   else for(const m of [].concat(o.material||[]))if(m.isMeshStandardMaterial)m.envMapIntensity=.35;
    if(opts.interaction)interact(o,...opts.interaction);
   });
   scene.add(instance);
@@ -200,7 +201,7 @@ model('safe','safe',[[3.8,0,-5.5]],[1.70,1.34,.73],0,{interaction:['safe','保�
 model('exit','exit-door',[[0,0,7.25]],[1.96,3.22,.33],Math.PI,{interaction:['door','出口']});
 const portrait='assets/textures/bobo-portrait.jpg';
 const portraitMaterial=new THREE.MeshStandardMaterial({
- color:0xffffff,roughness:.94,emissive:0x523c2e,emissiveIntensity:.18,side:THREE.FrontSide
+ color:0xffffff,roughness:.94,emissive:0x523c2e,emissiveIntensity:.18,envMapIntensity:.25,side:THREE.FrontSide
 });
 const picture=new THREE.Mesh(new THREE.PlaneGeometry(1.49,1.99),portraitMaterial);
 picture.position.set(3.8,2.79,-7.05);scene.add(picture);
