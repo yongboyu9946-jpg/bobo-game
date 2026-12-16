@@ -31,3 +31,8 @@ All Poly Haven items below are [CC0 1.0](https://polyhaven.com/license). Model f
 
 ## Code
 Three.js r128 and GLTFLoader r128: [MIT license](assets/vendor/THREE-LICENSE.txt).
+
+## V11.0
+- 新章节、台词、谜题和 3D 场景在本项目内原创。沿用上表列明的 CC0 模型、纹理、原始 BOBO 肖像及 Three.js。没有使用参考游戏或电影的素材。
+- 新增三首原创循环配乐：`score-memory.mp3`、`score-orbit.mp3`、`score-return.mp3`。
+- 中文对话为合成语音。渲染使用 [MeloTTS 中文](https://huggingface.co/myshell-ai/MeloTTS-Chinese)（MIT）和 [eSpeak NG](https://github.com/espeak-ng/espeak-ng)（GPL-3.0）；这里只包含生成音频，不分发语音软件或模型。

@@ -1,0 +1,4 @@
+# BOBO V11 audio
+- **score-memory.mp3**, **score-orbit.mp3**, **score-return.mp3**: original instrumental loops synthesized for BOBO from custom note arrangements and oscillators. No third-party samples.
+- **voice-*.mp3**: synthetic readings of BOBO dialogue generated from [MyShell.ai's MeloTTS-Chinese](https://huggingface.co/myshell-ai/MeloTTS-Chinese) (MIT) via the [Sherpa-ONNX conversion](https://k2-fsa.github.io/sherpa/onnx/tts/pretrained_models/vits.html#vits-melo-tts-zh-en-chinese-english-1-speaker). No custom or cloned voices. The spoken pacing and pitch are varied by character. No model files are shipped.
+- Mandarin dialogue not covered by MeloTTS was rendered with [eSpeak NG](https://github.com/espeak-ng/espeak-ng) (GPL-3.0-or-later), with differentiated speaker rates and pitch. The project includes only rendered sound, not the eSpeak program, speech data, or binaries.
