@@ -15,3 +15,6 @@ V11 数据在 `assets/v11/story.json`，按章编排。八个场景按需载入�
 本地运行：`python -m http.server 8765`，访问 `http://localhost:8765/`。需要支持 WebGL 的浏览器，不能直接从 `file://` 打开。
 
 回归测试：安装 Python Playwright 与 Chromium 后运行 `python tests/smoke-v11.py http://127.0.0.1:8765/`。可用 `CHROME` 指定 Chromium 可执行文件。测试中的自动通关时间不等于正常游玩时间。
+
+## V12.0 · 记忆的褶皱
+[V12 独立入口](https://yongboyu9946-jpg.github.io/bobo-game/v12/) · [美术和关卡](v12/ART-DIRECTION.md) · [V12 素材与授权清单](v12/asset-manifest.json)。V12 使用独立的本地存档，V11 入口、文件及存档保持原样。
