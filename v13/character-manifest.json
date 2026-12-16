@@ -1,0 +1,8 @@
+{
+  "visualApproval": false,
+  "file": null,
+  "reference": "../assets/textures/bobo-portrait.jpg",
+  "status": "blocked-no-approved-rigged-portrait-matched-model",
+  "prohibitedFallbacks": ["previous stylized character", "primitive body", "projected portrait as body"],
+  "animationMap": {}
+}

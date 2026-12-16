@@ -1,0 +1,10 @@
+{
+  "dataPolicy": "fictional-defaults; do not upload personal media or messages to a public repository",
+  "displayNames": {"bobo": "BOBO", "player": "我"},
+  "nicknames": {"bobo": null, "player": null},
+  "birthday": null, "anniversary": null, "favoriteSongs": [],
+  "milkTea": {"fictional": true, "flavor": "桂花乌龙", "sweetness": "三分糖", "ice": "少冰"},
+  "perfume": null, "cities": [], "photos": [], "messages": [], "stickers": [],
+  "anecdotes": [], "insideJokes": [], "sharedWishes": [], "hiddenDialogue": [], "keepsakes": [],
+  "musicBox": {"audio": "assets/audio/music-box.mp3", "license": "BOBO original; replace only with documented written rights"}
+}
