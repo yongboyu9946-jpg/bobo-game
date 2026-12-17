@@ -73,9 +73,11 @@ function clear(old){if(!old)return;const gg=new Set(boxes.values()),mm=new Set(m
 async function enter(i,showIntro=true){if(busy)return;busy=true;resetPanel();ui('transition');$('menu').hidden=true;$('act').textContent='FRAGMENT '+String(i+1).padStart(2,'0');$('chapter').textContent=D.chapters[i]?.title||acts[i];$('tag').textContent=D.chapters[i]?.tag||'';if(!q)$('cover').classList.add('on');const token=++sceneSeq;
  try{if(q)await timeOut(24);else await timeOut(timings[0]);if(token!==sceneSeq)return;oldScene=scene;actor=mixer=action=null;clips=[];scene=new T.Scene();scene.background=new T.Color(0x1d1829);scene.add(new T.HemisphereLight(0xffefd7,0x766187,.76));objects=new Map();obstacles=[];motion.length=0;stage=i;p.ch=i;save();const make=window.Bobo12Rooms?.[i];if(!make)throw Error('Missing scene '+i);room=make({T,scene,add,box,mat,light,block,chapter:i+1});if(!room?.spawn||!room.bounds)throw Error('Invalid room '+i);
  renderer.toneMappingExposure=[.76,.98,.85,1.00][i];scene.traverse(o=>{if(o.isPointLight)o.intensity*=[.42,.62,.53,.79][i]});
- cam.position.set(room.spawn[0],1.62,room.spawn[1]);turn=room.spawn[2]||0;look=-.02;cam.rotation.set(look,turn,0,'YXZ');scene.updateMatrixWorld(true);refresh();if(i===1&&p.step>=1){room.cut?.('prepared');if(p.step>=3)room.cut?.('seal')}if(i===1&&was('forget'))room.cut?.('forget');if(i===2&&was('mirror'))room.cut?.('mirror');if(i===2&&was('truth'))room.cut?.('truth');if(i===3&&p.flags['3:path'])room.branch?.(p.flags['3:path']);
+ cam.position.set(room.spawn[0],1.62,room.spawn[1]);turn=room.spawn[2]||0;look=-.02;cam.rotation.set(look,turn,0,'YXZ');scene.updateMatrixWorld(true);refresh();if(i===1&&p.step>=1){room.cut?.('prepared');if(p.step>=3)room.cut?.('seal')}if(i===1&&was('forget'))room.cut?.('forget');if(i===2&&was('mirror'))room.cut?.('mirror');if(i===2&&was('apartment'))room.cut?.('apartment');if(i===2&&was('truth'))room.cut?.('truth');if(i===3&&p.flags['3:path'])room.branch?.(p.flags['3:path']);
  clear(oldScene);mountAssets(i,scene);$('counter').textContent='FRAGMENT '+String(i+1).padStart(2,'0')+' / 04';$('short').textContent=D.chapters[i].title;document.documentElement.style.setProperty('--c',['#eac58e','#f7c9a6','#9fd3d4','#e4bcf2'][i]);score(i);
- await timeOut(timings[1]);if(token!==sceneSeq)return;$('cover').classList.remove('on');busy=false;ui('play');if(p.end)endCard();else if(i===3&&was('embrace')&&!p.flags['3:path'])endings();else if(showIntro&&!was('start')){flag('start');play(chapter().opening)}
+ await timeOut(timings[1]);if(token!==sceneSeq)return;$('cover').classList.remove('on');busy=false;ui('play');if(p.end)endCard();else if(i===3&&was('embrace')&&!p.flags['3:path'])endings();else if(i===2&&was('apartment-pending'))revealGymApartment();
+ else if(i===2&&was('apartment')&&!was('truth'))revealGymTruth();
+ else if(showIntro&&!was('start')){flag('start');play(chapter().opening)}
  }catch(e){console.error('BOBO chapter',e);busy=false;$('cover').classList.remove('on');panel('LOAD','暂时无法打开这段记忆',n=>n.append(el('p','存档未清除，请重试或返回标题。'),button('重试',()=>enter(i)),button('返回标题',menu,'quiet')),{closing:false})}}
 let oldScene;
 function legal(x,z){const b=room.bounds,d=.19;return x>b[0]+d&&x<b[1]-d&&z>b[2]+d&&z<b[3]-d&&!obstacles.some(([a,b,d1,d2])=>Math.abs(x-a)<d1+d&&Math.abs(z-b)<d2+d)}
@@ -114,13 +116,23 @@ function tea(e){switch(e.id){
  case 'phone':inspect(e,'虚构聊天记录 · BOBO：「今天我请。」 你：「你上次也这么说。」','BOBO：「行，那第一次约会以后我不逃单。」',null,()=>memo('phone'));return;
  case 'exit':return exit(e,2);
  }}
+// Commit these story checkpoints only when the sequence ends or is explicitly skipped.
+function revealGymTruth(){
+ if(was('truth'))return;
+ room.cut?.('truth');moment('truth',()=>{flag('truth');refresh()});
+}
+function revealGymApartment(){
+ if(was('apartment')){revealGymTruth();return;}
+ flag('apartment-pending');room.cut?.('apartment');
+ moment('apartment',()=>{delete p.flags[id('apartment-pending')];flag('apartment');revealGymTruth()});
+}
 function gym(e){switch(e.id){
  case 'hide':if(!was('locker')){flag('locker');opening(e);pivots.set(e.object,true);sound('open',center(e));refresh();moment('locker')}return;
  case 'clue':inspect(e,'握力记录上的箭头停在凌晨。','同一晚，他把你的名字写了两遍。第二遍只记得姓。',()=>{flag('record');note('训练记录已收好')});return;
  case 'lift':sound('weight',center(e));animateActor('lift');memo('lift');return;
  case 'mirror':approach(e);room.cut?.('mirror');sound('mirror',center(e));memo('mirror');return;
- case 'apartment':room.cut?.('apartment');memo('apartment',()=>{room.cut?.('truth');memo('truth',refresh)});return;
- case 'memory':if(was('mirror')&&was('apartment'))memo('truth',refresh);else note('旧记录指向不对劲的镜子。');return;
+ case 'apartment':revealGymApartment();return;
+ case 'memory':if(was('mirror')&&was('apartment'))revealGymTruth();else note('旧记录指向不对劲的镜子。');return;
  case 'exit':return exit(e,3);
  }}
 function exit(e,to){approach(e);sound('open',center(e));play(chapter().transition,()=>enter(to,true))}

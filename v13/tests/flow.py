@@ -13,8 +13,14 @@ def skip(p):
  for _ in range(3):
   if p.locator('#skip').is_visible():click(p,'#skip')
   else:break
-def go(p,i):
- p.wait_for_function('(i)=>{const s=BOBO13QA.state();return s.stage===i&&!s.busy&&["play","cinema","ending"].includes(s.mode)}',arg=i,timeout=65000);skip(p)
+def go(p,i,skip_intro=True):
+ p.wait_for_function('(i)=>{const s=BOBO13QA.state();return s.stage===i&&!s.busy&&["play","cinema","ending"].includes(s.mode)}',arg=i,timeout=65000)
+ if skip_intro:skip(p)
+def resume_gym(p):
+ p.reload(wait_until='domcontentloaded');p.wait_for_function('window.BOBO13QA?.ready');p.locator('#start').click();go(p,2,skip_intro=False)
+def assert_gym_gate(p,expected):
+ assert bool(state(p)['p']['flags'].get('2:truth'))==expected
+ assert coords(p,'exit')['o']['active']==expected
 def coords(p,k):
  return js(p,'(k)=>({o:BOBO13QA.objects().find(e=>e.id===k),b:BOBO13QA.bounds(),x:BOBO13QA.blocks()})',k)
 def spots(d):
@@ -56,8 +62,19 @@ with sync_playwright() as w:
  print('Tea: custom order, physical preparation, ice, sealing, date, and clock reveal',flush=True)
  p.reload(wait_until='domcontentloaded');p.wait_for_function('window.BOBO13QA?.ready');p.locator('#start').click();go(p,2)
  assert state(p)['p']['step']==4
- snap(p,'03-gym.jpg');action(p,'wish');action(p,'duck');action(p,'hide');skip(p);action(p,'clue');take(p);action(p,'lift');skip(p);action(p,'mirror');skip(p);action(p,'apartment');skip(p);assert state(p)['p']['flags']['2:truth'];action(p,'exit');skip(p);go(p,3)
- print('Gym: restart checkpoint, locker, training record, lift and mirror/apartment reveal',flush=True)
+ snap(p,'03-gym.jpg');action(p,'wish');action(p,'duck');action(p,'hide');skip(p);action(p,'clue');take(p);action(p,'lift');skip(p);action(p,'mirror');skip(p);action(p,'apartment')
+ expect(p.locator('#voice-line')).to_contain_text('这是我们的玄关')
+ assert_gym_gate(p,False)
+ click(p,'#next')
+ resume_gym(p);expect(p.locator('#voice-line')).to_contain_text('这是我们的玄关');assert_gym_gate(p,False)
+ for _ in range(4):p.locator('#next').click()
+ expect(p.locator('#voice-line')).to_contain_text('我不是在地球出生的');assert_gym_gate(p,False)
+ p.locator('#next').click()
+ resume_gym(p);expect(p.locator('#voice-line')).to_contain_text('我不是在地球出生的');assert_gym_gate(p,False)
+ p.locator('#skip').click();assert_gym_gate(p,True)
+ resume_gym(p);assert_gym_gate(p,True);assert state(p)['mode']=='play'
+ action(p,'exit');skip(p);go(p,3)
+ print('Gym: reload mid-apartment and mid-reveal, intentional skip, completed save, and gated exit',flush=True)
  snap(p,'04-ocean.jpg')
  d=coords(p,'approach');near=spots(d)
  assert js(p,'(a)=>a.some(([x,z])=>BOBO13QA.position(x,z))',near)
