@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>解救 Bobo · 微光森林</title>
+<link rel="icon" href="happy.webp">
+<link rel="stylesheet" href="style.css">
+</head><body>
+<svg width="0" height="0" style="position:absolute" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<symbol id="star" viewBox="0 0 40 40"><path fill="currentColor" stroke="none" d="M20 0C23 15 25 17 39 20Q23 22 20 40Q17 22 1 20Q17 17 20 0Z"/></symbol>
+<symbol id="sound" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3Z" fill="currentColor"/><path d="M15.5 8.5q3 3.5 0 7M18.5 5.5q6 6.5 0 13"/></symbol>
+<symbol id="mute" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3Z" fill="currentColor"/><path d="m16 10 5 5m0-5-5 5"/></symbol>
+<symbol id="reset" viewBox="0 0 24 24"><path d="M4 4v6h6M4 10a8.2 8.2 0 1 1 .6 6"/></symbol>
+<symbol id="bulb" viewBox="0 0 24 24"><path d="M9 17c0-4-3.5-4-3.5-9a6.5 6.5 0 0 1 13 0c0 5-3.5 5-3.5 9ZM10 20h4m-3 2h2m-1-5v-6l-2-2m2 2 2-2"/></symbol>
+<symbol id="close" viewBox="0 0 24 24"><path d="M6 6l12 12M6 18 18 6"/></symbol>
+<symbol id="cap" viewBox="0 0 40 40"><path d="M5 20C3 15 11 5 20 5s17 10 15 15c-2 5-28 5-30 0ZM16 24c0 4-5 11 4 11s4-7 4-11M5 20q15-5 30 0"/><circle cx="15" cy="13" r="1.6" fill="currentColor"/><circle cx="24" cy="11" r="1" fill="currentColor"/><path d="M29 16h.1"/></symbol>
+<symbol id="fire" viewBox="0 0 40 40"><path d="M18 35C4 33 5 20 10 15q1 4 4 5c-2-7 6-11 5-17q11 6 8 17 4-2 4-6c6 9 2 20-9 21C30 30 20 25 20 21q-9 9-2 14Z"/></symbol>
+<symbol id="moon" viewBox="0 0 40 40"><path d="M23 5A15 15 0 1 0 35 25 13 13 0 0 1 23 5Z"/><path fill="currentColor" stroke="none" d="M29 6q1 7 7 7-6 1-7 8-1-7-7-8 6 0 7-7Z"/></symbol>
+<symbol id="flourish" viewBox="0 0 110 36"><path d="M2 18Q70 19 83 13T108 18Q93 33 65 24Q52 19 27 18" stroke-width="1.1"/><path fill="currentColor" stroke="none" d="M86 16Q66 18 55 3Q76 5 86 16M74 22Q55 20 43 32Q63 31 74 22M28 18l7-4 7 4-7 4Z"/></symbol>
+</defs></svg>
+<main>
+<div id="stage">
+<div class="shade"></div>
+<div id="cage">
+<div class="aura"></div><div class="rear"></div>
+<img src="cage.webp" class="metal" alt="">
+<div class="pet"><img src="bobo.webp" alt="Bobo" id="sad"><img src="happy.webp" id="happy" alt=""></div>
+<div class="seal"></div><div class="locklight"></div>
+<button id="lock" aria-label="查看金笼"></button>
+</div>
+<button class="spot" id="mushrooms" aria-label="查看蘑菇"></button>
+<button class="spot" id="lamp" aria-label="查看提灯"></button>
+<button class="spot" id="stone" aria-label="查看月碑"></button>
+</div>
+<canvas></canvas>
+<header>
+<h1>解救 <b>Bobo<svg viewBox="0 0 40 32"><path d="M17 30Q17 16 35 6M18 23Q20 5 39 4Q36 21 18 23M17 24Q0 21 3 6Q17 9 17 24" fill="currentColor" stroke-width="2"/></svg></b></h1>
+<nav><button id="audio" aria-label="关闭声音"></button><button id="restart" aria-label="重新开始" title="重新开始"></button><button id="hint"></button></nav>
+</header>
+<footer><div id="inventory"></div><div id="mission"></div></footer>
+<div id="victory"><h2>Bobo 自由啦！</h2><p>谢谢你，让我重回森林。</p><button class="action" id="again">再玩一次</button></div>
+<div id="toast" role="status"></div>
+</main>
+<dialog><section>
+<button id="dismiss" aria-label="关闭"></button>
+<div id="badge"></div><h2></h2><p id="description"></p>
+<div id="board"></div><div id="feedback" aria-live="polite"></div>
+<div id="actions"></div>
+</section></dialog>
+<script src="game.js"></script></body></html>
